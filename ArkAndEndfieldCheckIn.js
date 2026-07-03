@@ -345,7 +345,10 @@ function sendEndfieldAttendanceRequest(cred, signToken, gameRole) {
     return sendAttendance(cred, signToken, {
         path: "/web/v1/game/endfield/attendance",
         url: CONSTANTS.URLS.ENDFIELD_ATTENDANCE,
-        extraHeaders: gameRole ? { "sk-game-role": gameRole } : {}
+        extraHeaders: Object.assign(
+            { "origin": "https://game.skport.com", "referer": "https://game.skport.com/" },
+            gameRole ? { "sk-game-role": gameRole } : {}
+        )
     });
 }
 
