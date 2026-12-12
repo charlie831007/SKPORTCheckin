@@ -1,0 +1,32 @@
+name: Ark & Endfield Daily Check-in
+
+on:
+  schedule:
+    - cron: "0 22 * * *" # 06:00 UTC+8 every day
+  workflow_dispatch:
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Check-in
+        run: node checkin.js
+        env:
+          ACCOUNT_TOKEN: ${{ secrets.ACCOUNT_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+  workflow-keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - uses: liskin/gh-workflow-keepalive@v1
